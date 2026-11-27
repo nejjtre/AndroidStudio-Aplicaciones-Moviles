@@ -3,7 +3,6 @@ package com.udh.guiaturistica.modelo;
 import java.util.Locale;
 
 public class LugarItem {
-    private int id;
     private String nombre;
     private String descripcion;
     private String tipo;
@@ -11,9 +10,9 @@ public class LugarItem {
     private int horaCierre;
     private boolean es24Horas;
     private int imagenResId;
+    private String imagenUri;
 
-    public LugarItem(int id, String nombre, String descripcion, String tipo, int horaApertura, int horaCierre, boolean es24Horas, int imagenResId) {
-        this.id = id;
+    public LugarItem(String nombre, String descripcion, String tipo, int horaApertura, int horaCierre, boolean es24Horas, int imagenResId, String imagenUri) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.tipo = tipo;
@@ -21,18 +20,11 @@ public class LugarItem {
         this.horaCierre = horaCierre;
         this.es24Horas = es24Horas;
         this.imagenResId = imagenResId;
+        this.imagenUri = imagenUri;
     }
 
     public LugarItem(String nombre, String descripcion, String tipo, int horaApertura, int horaCierre, boolean es24Horas, int imagenResId) {
-        this(0, nombre, descripcion, tipo, horaApertura, horaCierre, es24Horas, imagenResId);
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+        this(nombre, descripcion, tipo, horaApertura, horaCierre, es24Horas, imagenResId, "");
     }
 
     public String getNombre() {
@@ -61,6 +53,10 @@ public class LugarItem {
 
     public int getImagenResId() {
         return imagenResId;
+    }
+
+    public String getImagenUri() {
+        return imagenUri;
     }
 
     public String getHorarioTexto() {

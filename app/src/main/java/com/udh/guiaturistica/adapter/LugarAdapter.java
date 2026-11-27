@@ -1,6 +1,7 @@
 package com.udh.guiaturistica.adapter;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,7 +41,12 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
         holder.tvTipo.setText("Categoría: " + lugar.getTipo());
         holder.tvHorario.setText(lugar.getHorarioTexto());
         holder.tvDescripcion.setText(lugar.getDescripcion());
-        holder.ivImagen.setImageResource(lugar.getImagenResId());
+
+        if (lugar.getImagenUri() != null && !lugar.getImagenUri().isEmpty()) {
+            holder.ivImagen.setImageURI(Uri.parse(lugar.getImagenUri()));
+        } else {
+            holder.ivImagen.setImageResource(lugar.getImagenResId());
+        }
 
         View.OnClickListener listener = v -> {
             Intent intent = new Intent(v.getContext(), DetalleLugarActivity.class);
@@ -49,6 +55,7 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
             intent.putExtra("horario", lugar.getHorarioTexto());
             intent.putExtra("descripcion", lugar.getDescripcion());
             intent.putExtra("imagenResId", lugar.getImagenResId());
+            intent.putExtra("imagenUri", lugar.getImagenUri());
             v.getContext().startActivity(intent);
         };
 

@@ -2,6 +2,7 @@ package com.udh.guiaturistica.controller;
 
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -70,10 +71,17 @@ public class DetalleLugarActivity extends AppCompatActivity {
         llResenasPublicadas = findViewById(R.id.llResenasPublicadas);
         btnPublicar = findViewById(R.id.btnPublicar);
 
+        String imagenUri = getIntent().getStringExtra("imagenUri");
+
         if (nombreLugar != null) tvNombre.setText(nombreLugar);
         if (horario != null) tvHorario.setText(horario);
         if (descripcion != null) tvDescripcion.setText(descripcion);
-        if (imagenResId != 0) ivFoto.setImageResource(imagenResId);
+
+        if (imagenUri != null && !imagenUri.isEmpty()) {
+            ivFoto.setImageURI(Uri.parse(imagenUri));
+        } else if (imagenResId != 0) {
+            ivFoto.setImageResource(imagenResId);
+        }
 
         tvResumenCalificacion = new TextView(this);
         tvResumenCalificacion.setTextSize(15);

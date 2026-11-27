@@ -1,5 +1,6 @@
 package com.udh.guiaturistica.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.udh.guiaturistica.R;
 import com.udh.guiaturistica.adapter.LugarAdapter;
+import com.udh.guiaturistica.datos.RepositorioLugares;
 import com.udh.guiaturistica.modelo.LugarItem;
 
 import java.util.ArrayList;
@@ -46,9 +48,7 @@ public class LugaresActivity extends AppCompatActivity {
         rvLugares = findViewById(R.id.rvLugares);
         rvLugares.setLayoutManager(new LinearLayoutManager(this));
 
-        Lugares();
-
-        String[] opcionesTipo = {"Todos los tipos", "Cultural", "Gastronómico", "Natural"};
+        String[] opcionesTipo = {"Todos los tipos", "Turístico", "Gastronómico", "Cultural"};
         ArrayAdapter<String> adapterTipo = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, opcionesTipo);
         spFiltroTipo.setAdapter(adapterTipo);
 
@@ -83,54 +83,18 @@ public class LugaresActivity extends AppCompatActivity {
 
         spFiltroTipo.setOnItemSelectedListener(spinnerListener);
         spFiltroHorario.setOnItemSelectedListener(spinnerListener);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarLugares();
         aplicarFiltros();
     }
 
-    private void Lugares() {
+    private void cargarLugares() {
         listaCompleta.clear();
-        listaCompleta.add(new LugarItem(
-                "Botanica Food",
-                "Restaurante gastronómico que combina ingredientes locales y cocina fusión en un ambiente acogedor.",
-                "Gastronómico",
-                12, 23, false,
-                R.drawable.botanicafood
-        ));
-        listaCompleta.add(new LugarItem(
-                "Cueva de las Lechuzas",
-                "Espectacular gruta de la cadena montañosa de la Bella Durmiente, habitada por guácharos y murciélagos.",
-                "Natural",
-                6, 18, false,
-                R.drawable.cueva_de_las_lechuzas
-        ));
-        listaCompleta.add(new LugarItem(
-                "El Bambú",
-                "Reconocido restaurante campestre y turístico especializado en platos típicos de la región de Huánuco.",
-                "Gastronómico",
-                11, 22, false,
-                R.drawable.elbambu
-        ));
-        listaCompleta.add(new LugarItem(
-                "Kotosh - Templo de las Manos Cruzadas",
-                "Sitio arqueológico y uno de los centros ceremoniales más antiguos de América y del Perú.",
-                "Cultural",
-                8, 17, false,
-                R.drawable.kotosh
-        ));
-        listaCompleta.add(new LugarItem(
-                "Puente Calicanto",
-                "Histórico puente sobre el río Huallaga construido a base de piedra canto rodado, cal y clara de huevo.",
-                "Cultural",
-                0, 24, true,
-                R.drawable.puente_calicanto
-        ));
-        listaCompleta.add(new LugarItem(
-                "Trapiche",
-                "Tradicional espacio gastronómico para disfrutar de la mejor sazón regional, bebidas típicas y parrillas.",
-                "Gastronómico",
-                11, 23, false,
-                R.drawable.trapiche
-        ));
+        listaCompleta.addAll(RepositorioLugares.getListaLugares());
     }
 
     private void aplicarFiltros() {
@@ -174,7 +138,7 @@ public class LugaresActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.menuAgregarLugar) {
-            Toast.makeText(this, "Opción: Agregar lugar", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, FormularioLugarActivity.class));
             return true;
         }
         if (id == R.id.menuEditarLugar) {
