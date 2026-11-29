@@ -24,6 +24,7 @@
 
         <activity android:name=".controller.LugaresActivity" />
         <activity android:name=".controller.DetalleLugarActivity" />
-        <activity android:name=".controller.FormularioLugarActivity" />
+        <activity android:name=".controller.AgregarLugarActivity" />
+        <activity android:name=".controller.EditarLugarActivity" />
     </application>
 </manifest>

@@ -11,7 +11,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Agregar Nuevo Lugar"
+        app:title="Agregar Lugar"
         app:titleTextColor="?attr/colorOnPrimary" />
 
     <ScrollView
@@ -33,7 +33,7 @@
                 android:textStyle="bold" />
 
             <EditText
-                android:id="@+id/etFormNombre"
+                android:id="@+id/etAgregarNombre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
@@ -48,7 +48,7 @@
                 android:textStyle="bold" />
 
             <Spinner
-                android:id="@+id/spFormTipo"
+                android:id="@+id/spAgregarTipo"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginBottom="16dp"
@@ -68,7 +68,7 @@
                 android:orientation="horizontal">
 
                 <EditText
-                    android:id="@+id/etFormApertura"
+                    android:id="@+id/etAgregarApertura"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -76,7 +76,7 @@
                     android:inputType="number" />
 
                 <EditText
-                    android:id="@+id/etFormCierre"
+                    android:id="@+id/etAgregarCierre"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -85,7 +85,7 @@
             </LinearLayout>
 
             <CheckBox
-                android:id="@+id/cbForm24Horas"
+                android:id="@+id/cbAgregar24Horas"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
@@ -106,7 +106,7 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:id="@+id/ivFormFotoPreview"
+                    android:id="@+id/ivAgregarFotoPreview"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:background="#E0E0E0"
@@ -115,7 +115,7 @@
                     android:src="@drawable/kotosh" />
 
                 <Button
-                    android:id="@+id/btnFormSeleccionarFoto"
+                    android:id="@+id/btnAgregarFoto"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -130,7 +130,7 @@
                 android:textStyle="bold" />
 
             <EditText
-                android:id="@+id/etFormDescripcion"
+                android:id="@+id/etAgregarDescripcion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
@@ -139,7 +139,7 @@
                 android:lines="3" />
 
             <Button
-                android:id="@+id/btnFormGuardar"
+                android:id="@+id/btnGuardarLugar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Guardar Lugar" />

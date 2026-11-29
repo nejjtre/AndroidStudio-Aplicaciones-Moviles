@@ -60,13 +60,13 @@ public class LugaresActivity extends AppCompatActivity {
         svBuscar.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                aplicarFiltros();
+                filtrarLugares();
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                aplicarFiltros();
+                filtrarLugares();
                 return true;
             }
         });
@@ -74,7 +74,7 @@ public class LugaresActivity extends AppCompatActivity {
         AdapterView.OnItemSelectedListener spinnerListener = new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                aplicarFiltros();
+                filtrarLugares();
             }
 
             @Override
@@ -90,7 +90,7 @@ public class LugaresActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         cargarLugares();
-        aplicarFiltros();
+        filtrarLugares();
     }
 
     private void cargarLugares() {
@@ -98,7 +98,7 @@ public class LugaresActivity extends AppCompatActivity {
         listaCompleta.addAll(RepositorioLugares.getListaLugares());
     }
 
-    private void aplicarFiltros() {
+    private void filtrarLugares() {
         String textoBusqueda = svBuscar.getQuery() != null ? svBuscar.getQuery().toString().toLowerCase().trim() : "";
         String filtroTipo = spFiltroTipo.getSelectedItem() != null ? spFiltroTipo.getSelectedItem().toString() : "Todos los tipos";
         String filtroHorario = spFiltroHorario.getSelectedItem() != null ? spFiltroHorario.getSelectedItem().toString() : "Todos los horarios";
@@ -139,23 +139,31 @@ public class LugaresActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.menuAgregarLugar) {
-            startActivity(new Intent(this, FormularioLugarActivity.class));
+            agregarLugar();
             return true;
         }
         if (id == R.id.menuEditarLugar) {
-            abrirSelectorEdicion();
+            editarLugar();
             return true;
         }
         if (id == R.id.menuEliminarLugar) {
-            Toast.makeText(this, "Opción: Eliminar lugar", Toast.LENGTH_SHORT).show();
+            eliminarLugar();
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
-    private void abrirSelectorEdicion() {
+    private void agregarLugar() {
+        startActivity(new Intent(this, AgregarLugarActivity.class));
+    }
+
+    private void editarLugar() {
+        startActivity(new Intent(this, EditarLugarActivity.class));
+    }
+
+    private void eliminarLugar() {
         if (listaCompleta.isEmpty()) {
-            Toast.makeText(this, "No hay lugares para editar", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No hay lugares para eliminar", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -165,22 +173,24 @@ public class LugaresActivity extends AppCompatActivity {
         }
 
         new AlertDialog.Builder(this)
-                .setTitle("Selecciona el lugar a editar")
+                .setTitle("Selecciona el lugar a eliminar")
                 .setItems(nombres, (dialog, which) -> {
                     LugarItem seleccionado = listaCompleta.get(which);
                     int posicionReal = RepositorioLugares.getListaLugares().indexOf(seleccionado);
 
-                    Intent intent = new Intent(LugaresActivity.this, FormularioLugarActivity.class);
-                    intent.putExtra("posicion", posicionReal);
-                    intent.putExtra("nombre", seleccionado.getNombre());
-                    intent.putExtra("descripcion", seleccionado.getDescripcion());
-                    intent.putExtra("tipo", seleccionado.getTipo());
-                    intent.putExtra("apertura", seleccionado.getHoraApertura());
-                    intent.putExtra("cierre", seleccionado.getHoraCierre());
-                    intent.putExtra("es24", seleccionado.isEs24Horas());
-                    intent.putExtra("imagenResId", seleccionado.getImagenResId());
-                    intent.putExtra("imagenUri", seleccionado.getImagenUri());
-                    startActivity(intent);
+                    new AlertDialog.Builder(LugaresActivity.this)
+                            .setTitle("Confirmar eliminación")
+                            .setMessage("¿Deseas eliminar '" + seleccionado.getNombre() + "'?")
+                            .setPositiveButton("Eliminar", (dialogConfirm, whichConfirm) -> {
+                                if (posicionReal != -1) {
+                                    RepositorioLugares.eliminarLugar(posicionReal);
+                                    Toast.makeText(LugaresActivity.this, "Lugar eliminado", Toast.LENGTH_SHORT).show();
+                                    cargarLugares();
+                                    filtrarLugares();
+                                }
+                            })
+                            .setNegativeButton("Cancelar", null)
+                            .show();
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
