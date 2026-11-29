@@ -10,6 +10,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -142,7 +143,7 @@ public class LugaresActivity extends AppCompatActivity {
             return true;
         }
         if (id == R.id.menuEditarLugar) {
-            Toast.makeText(this, "Opción: Editar lugar", Toast.LENGTH_SHORT).show();
+            abrirSelectorEdicion();
             return true;
         }
         if (id == R.id.menuEliminarLugar) {
@@ -150,5 +151,38 @@ public class LugaresActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void abrirSelectorEdicion() {
+        if (listaCompleta.isEmpty()) {
+            Toast.makeText(this, "No hay lugares para editar", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] nombres = new String[listaCompleta.size()];
+        for (int i = 0; i < listaCompleta.size(); i++) {
+            nombres[i] = listaCompleta.get(i).getNombre();
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Selecciona el lugar a editar")
+                .setItems(nombres, (dialog, which) -> {
+                    LugarItem seleccionado = listaCompleta.get(which);
+                    int posicionReal = RepositorioLugares.getListaLugares().indexOf(seleccionado);
+
+                    Intent intent = new Intent(LugaresActivity.this, FormularioLugarActivity.class);
+                    intent.putExtra("posicion", posicionReal);
+                    intent.putExtra("nombre", seleccionado.getNombre());
+                    intent.putExtra("descripcion", seleccionado.getDescripcion());
+                    intent.putExtra("tipo", seleccionado.getTipo());
+                    intent.putExtra("apertura", seleccionado.getHoraApertura());
+                    intent.putExtra("cierre", seleccionado.getHoraCierre());
+                    intent.putExtra("es24", seleccionado.isEs24Horas());
+                    intent.putExtra("imagenResId", seleccionado.getImagenResId());
+                    intent.putExtra("imagenUri", seleccionado.getImagenUri());
+                    startActivity(intent);
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 }

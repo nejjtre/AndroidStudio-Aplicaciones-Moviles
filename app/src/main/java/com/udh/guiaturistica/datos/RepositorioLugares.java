@@ -25,4 +25,16 @@ public class RepositorioLugares {
     public static void agregarLugar(LugarItem lugar) {
         getListaLugares().add(lugar);
     }
+
+    public static void actualizarLugar(int posicion, LugarItem lugar) {
+        if (posicion >= 0 && posicion < getListaLugares().size()) {
+            getListaLugares().set(posicion, lugar);
+        }
+    }
+
+    public static void eliminarLugar(int posicion) {
+        if (posicion >= 0 && posicion < getListaLugares().size()) {
+            getListaLugares().remove(posicion);
+        }
+    }
 }
