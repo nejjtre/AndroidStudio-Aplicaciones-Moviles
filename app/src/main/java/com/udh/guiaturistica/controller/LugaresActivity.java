@@ -8,9 +8,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -162,37 +160,6 @@ public class LugaresActivity extends AppCompatActivity {
     }
 
     private void eliminarLugar() {
-        if (listaCompleta.isEmpty()) {
-            Toast.makeText(this, "No hay lugares para eliminar", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        String[] nombres = new String[listaCompleta.size()];
-        for (int i = 0; i < listaCompleta.size(); i++) {
-            nombres[i] = listaCompleta.get(i).getNombre();
-        }
-
-        new AlertDialog.Builder(this)
-                .setTitle("Selecciona el lugar a eliminar")
-                .setItems(nombres, (dialog, which) -> {
-                    LugarItem seleccionado = listaCompleta.get(which);
-                    int posicionReal = RepositorioLugares.getListaLugares().indexOf(seleccionado);
-
-                    new AlertDialog.Builder(LugaresActivity.this)
-                            .setTitle("Confirmar eliminación")
-                            .setMessage("¿Deseas eliminar '" + seleccionado.getNombre() + "'?")
-                            .setPositiveButton("Eliminar", (dialogConfirm, whichConfirm) -> {
-                                if (posicionReal != -1) {
-                                    RepositorioLugares.eliminarLugar(posicionReal);
-                                    Toast.makeText(LugaresActivity.this, "Lugar eliminado", Toast.LENGTH_SHORT).show();
-                                    cargarLugares();
-                                    filtrarLugares();
-                                }
-                            })
-                            .setNegativeButton("Cancelar", null)
-                            .show();
-                })
-                .setNegativeButton("Cancelar", null)
-                .show();
+        startActivity(new Intent(this, EliminarLugarActivity.class));
     }
 }

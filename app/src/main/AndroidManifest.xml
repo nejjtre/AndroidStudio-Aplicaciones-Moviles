@@ -26,5 +26,6 @@
         <activity android:name=".controller.DetalleLugarActivity" />
         <activity android:name=".controller.AgregarLugarActivity" />
         <activity android:name=".controller.EditarLugarActivity" />
+        <activity android:name=".controller.EliminarLugarActivity" />
     </application>
 </manifest>
