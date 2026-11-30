@@ -8,11 +8,10 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:navigationIcon="?attr/homeAsUpIndicator"
+        android:layout_height="56dp"
+        android:background="@color/verde_nilo"
         app:title="Eliminar Lugar"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:titleTextColor="@color/white" />
 
     <LinearLayout
         android:layout_width="match_parent"

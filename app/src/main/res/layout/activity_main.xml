@@ -8,10 +8,10 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
+        android:layout_height="56dp"
+        android:background="@color/verde_nilo"
         app:title="@string/titulo_principal"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:titleTextColor="@color/white" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -47,7 +47,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="@string/titulo_principal"
-                android:textColor="?attr/colorPrimary"
+                android:textColor="@color/verde_nilo"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
