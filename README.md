@@ -1,40 +1,42 @@
-# Guía Turística Colaborativa - UDH
+# Guía Turística Huánuco - Aplicación Móvil
 
-Aplicación móvil nativa en Android orientada a estudiantes, turistas y usuarios locales que buscan explorar sitios turísticos filtrando por nombre, categoría y disponibilidad horaria, además de consultar y gestionar reseñas comunitarias.
+Aplicación móvil nativa para Android enfocada en la consulta, filtrado, calificación y gestión de destinos turísticos, gastronómicos y culturales de la ciudad de Huánuco.
 
-### Estado actual del proyecto
-* **Funcional:** Navegación principal, catálogo de lugares con filtros combinados en tiempo real (búsqueda por texto, tipo de lugar y horario), persistencia local con base de datos SQLite interna (`guia_turistica_udh.db`), operaciones CRUD completas para reseñas (`ResenaRepository`) y pruebas unitarias sobre la lógica de negocio.
-* **En desarrollo (próxima entrega):** Implementación de la interfaz y lógica CRUD para agregar, editar y eliminar lugares turísticos desde el menú del catálogo (`menu_catalogo`), junto con el cierre de integración de roles de usuario.
+## Módulos y Funcionalidades
 
----
+- **Catálogo de Lugares (`LugaresActivity`, `LugarAdapter`):** Listado alfabético de destinos con fotografía, descripción, categoría y horario de atención.
+- **Búsqueda y Filtrado:** Filtrado por coincidencia de nombre (`SearchView`), por categoría (*Turístico*, *Gastronómico*, *Cultural* mediante `Spinner`) y verificación de disponibilidad en tiempo real según la hora del dispositivo.
+- **Reseñas y Calificaciones (`DetalleLugarActivity`, `ResenaService`, `ResenaRepository`):** Visualización de detalle del destino, puntuación por estrellas y registro de comentarios persistentes.
+- **Gestión CRUD de Lugares (`AgregarLugarActivity`, `EditarLugarActivity`, `EliminarLugarActivity`):** Registro de nuevos destinos con selección de imagen desde la galería del dispositivo, edición de datos/horarios y eliminación con confirmación.
 
-## Tecnologías utilizadas
-* **Lenguaje:** Java
-* **IDE:** Android Studio
-* **Interfaz y componentes:** AndroidX (`RecyclerView`, `MaterialToolbar`, `SearchView`, `Spinner`, `AppCompat`)
-* **Base de datos local:** SQLite (`SQLiteOpenHelper`)
-* **Pruebas:** JUnit (pruebas unitarias en paquete `test`)
-* **SDK:** `minSdk` / `targetSdk` *(completar con los valores exactos de tu archivo `app/build.gradle`)*
+## Stack Tecnológico y Dependencias
 
----
+- **Lenguaje:** Java
+- **SDK y Compilación:** Android SDK (`minSdk 24`, `targetSdk 37`), Gradle Kotlin DSL (`build.gradle.kts`)
+- **Persistencia:** SQLite local (`Database.java` / `SQLiteOpenHelper`)
+- **Dependencias principales (AndroidX / Material):**
+  - `androidx.appcompat:appcompat`
+  - `com.google.android.material:material` (Material Design 3)
+  - `androidx.recyclerview:recyclerview`
+  - `androidx.constraintlayout:constraintlayout`
+- **Pruebas:** JUnit (`ResenaServiceTest.java`)
 
-## Estructura del proyecto
-* `app/src/main/java/com/udh/guiaturistica/` — Código fuente de las pantallas (`Activity`), adaptadores (`RecyclerView.Adapter`), modelos (`LugarItem`, `ResenaItem`) y capa de datos (`Database`, `ResenaRepository`).
-* `app/src/main/res/` — Diseños XML de pantallas (`layout`), menús de barra superior (`menu_principal`, `menu_catalogo`) y recursos gráficos.
-* `app/src/test/` — Pruebas unitarias para validar las reglas de negocio.
-* `PLAN_DE_AVANCE.docx` — Documentación detallada de los módulos terminados y el cronograma de desarrollo (ubicado en la carpeta raíz del repositorio).
+## Estructura del Proyecto
 
----
+- `app/src/main/java/com/udh/guiaturistica/`
+  - `adapter/` — Adaptadores para listas (`LugarAdapter`).
+  - `controller/` — Actividades de interfaz y flujo (`LugaresActivity`, `DetalleLugarActivity`, `AgregarLugarActivity`, `EditarLugarActivity`, `EliminarLugarActivity`).
+  - `data/` — Conexión y acceso a datos SQLite (`Database`, `ResenaRepository`).
+  - `datos/` — Carga inicial de datos del catálogo (`RepositorioLugares`).
+  - `modelo/` — Entidades de dominio (`LugarItem`, `ResenaItem`).
+  - `negocio/` — Reglas de negocio y validaciones (`ResenaService`).
+- `app/src/main/res/` — Layouts XML, recursos gráficos (`drawable`), menús y valores (`strings.xml`, `colors.xml`, `themes.xml`).
+- `app/src/test/java/com/udh/guiaturistica/` — Pruebas unitarias.
+- `Documentacion/` — Informes técnicos y manuales del proyecto (`.docx`).
+- `evidencias/` — Capturas de avance y pruebas funcionales por módulo.
 
-## Instalación y ejecución
+## Instalación y Ejecución
 
-### Requisitos previos
-* **Android Studio** instalado (con SDK de Android configurado).
-* **Git** / Git Bash instalado en el equipo.
-* Un **emulador Android (AVD)** configurado o un dispositivo físico con depuración USB activada.
-
-### 1. Clonar el repositorio
-1. Crea una carpeta vacía en tu computadora donde alojarás el proyecto.
-2. Haz **clic derecho** dentro de la carpeta y selecciona **Open Git Bash here**.
-3. Clona directamente la rama de desarrollo **Dh-Alexander** ejecutando:
-   git clone -b Dh-Alexander https://github.com/nejjtre/AndroidStudio-Aplicaciones-Moviles.git
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/nejjtre/AndroidStudio-Aplicaciones-Moviles.git](https://github.com/nejjtre/AndroidStudio-Aplicaciones-Moviles.git)
