@@ -1,3 +1,5 @@
+# SUBIDO DESDE LA RAMA Dh-Alexander DONDE SE DESARROLLO CADA UNO DEL PEDIDO DE LOS HITOS CONJUNTAMENTE CON SUS RESPECTIVAS ISSUIS, COMMITS, ARCHIVOS ,ETC.
+
 # Guía Turística Huánuco - Aplicación Móvil
 
 Aplicación móvil nativa para Android enfocada en la consulta, filtrado, calificación y gestión de destinos turísticos, gastronómicos y culturales de la ciudad de Huánuco.
